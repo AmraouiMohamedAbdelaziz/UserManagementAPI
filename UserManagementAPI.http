@@ -1,0 +1,124 @@
+@UserManagementAPI_HostAddress = http://localhost:5200
+@AuthToken = TechHiveSecretToken
+
+### ✅ Create a valid user
+POST {{UserManagementAPI_HostAddress}}/users
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice.johnson@techhive.com",
+  "department": "HR"
+}
+
+###
+
+### ❌ Create user with missing fields
+POST {{UserManagementAPI_HostAddress}}/users
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "invalidemail",
+  "department": ""
+}
+
+###
+
+### ❌ Create user with duplicate email
+POST {{UserManagementAPI_HostAddress}}/users
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "Duplicate Alice",
+  "email": "alice.johnson@techhive.com",
+  "department": "Finance"
+}
+
+###
+
+### ✅ Get all users
+GET {{UserManagementAPI_HostAddress}}/users
+Authorization: Bearer {{AuthToken}}
+Accept: application/json
+
+###
+
+### ✅ Get users with pagination
+GET {{UserManagementAPI_HostAddress}}/users?skip=0&take=1
+Authorization: Bearer {{AuthToken}}
+Accept: application/json
+
+###
+
+### 🔍 Get user by valid ID
+GET {{UserManagementAPI_HostAddress}}/users/1
+Authorization: Bearer {{AuthToken}}
+Accept: application/json
+
+###
+
+### ❌ Get user by invalid ID
+GET {{UserManagementAPI_HostAddress}}/users/999
+Authorization: Bearer {{AuthToken}}
+Accept: application/json
+
+###
+
+### ✅ Update existing user
+PUT {{UserManagementAPI_HostAddress}}/users/1
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "Alice J.",
+  "email": "alice.j@techhive.com",
+  "department": "Human Resources"
+}
+
+###
+
+### ❌ Update user with invalid data
+PUT {{UserManagementAPI_HostAddress}}/users/1
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "department": ""
+}
+
+###
+
+### ❌ Update non-existent user
+PUT {{UserManagementAPI_HostAddress}}/users/999
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "Ghost",
+  "email": "ghost@techhive.com",
+  "department": "Unknown"
+}
+
+###
+
+### ✅ Delete existing user
+DELETE {{UserManagementAPI_HostAddress}}/users/1
+Authorization: Bearer {{AuthToken}}
+
+###
+
+### ❌ Delete non-existent user
+DELETE {{UserManagementAPI_HostAddress}}/users/999
+Authorization: Bearer {{AuthToken}}
+
+###
+
+### ❌ Unauthorized request (missing token)
+GET {{UserManagementAPI_HostAddress}}/users
+Accept: application/json
